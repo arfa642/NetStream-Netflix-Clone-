@@ -58,7 +58,7 @@ const TitleCards = ({ title, category }) => {
               alt={card.name}
               className="w-60 h-auto rounded-md cursor-pointer"
             />
-             <p className="text-white mt-2 ">{card.original_title}</p> 
+             <p className="text-white mt-2 w-55 ">{card.original_title}</p> 
 
           </Link>
         ))}

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import './Player.css'
 import bai from '../../pics/assets/back_arrow_icon.png'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
 const Player = () => {
   const { id } = useParams();
@@ -39,8 +38,11 @@ const Player = () => {
   return (
     <div>
       <div className='Player flex'>
-        <img src={bai} alt="back"
+        <Link to={'/'} >
+           <img src={bai} alt="back"
           className='block w-15 h-15 mr-2' />
+        </Link>
+       
         <iframe className='block h-150'
           src={`https://www.youtube.com/embed/${apiData.key}`}
           height='90%' width='90%' frameBorder='0' title='trailer'
@@ -49,7 +51,7 @@ const Player = () => {
       </div>
       <div className='flex ml-17 justify-between w-287'>
         <p>Published at: {apiData.published_at?.slice(0, 10)}</p>
-        <p>Title: {apiData.name}</p>
+       
         <p>Type: {apiData.type}</p>
       </div>
     </div>

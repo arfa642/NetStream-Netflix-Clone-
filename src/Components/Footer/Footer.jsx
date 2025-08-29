@@ -1,5 +1,4 @@
 import React from 'react'
-import './Footer.css'
 import { FaWhatsapp, FaLinkedin, FaGithub } from "react-icons/fa";
 
 const Footer = () => {

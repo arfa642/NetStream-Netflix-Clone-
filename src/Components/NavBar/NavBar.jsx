@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import './NavBar.css'
 import icon from '/ns.png'
 import search_icon from '../../pics/assets/search_icon.svg'
 import bell_icon from '../../pics/assets/bell_icon.svg'
 import caret_icon from '../../pics/assets/caret_icon.svg'
 import profile_img from '../../pics/assets/profile_img.png'
+import { logOut } from '../../firebase'
 
 
 const NavBar = () => {
@@ -28,10 +28,6 @@ const NavBar = () => {
           <li className='m-2 cursor-pointer'>Home</li>
           <li className='m-2 cursor-pointer'>Tv Shows</li>
           <li className='m-2 cursor-pointer'>Movies</li>
-          <li className='m-2 cursor-pointer'>New & popular</li>
-          {/*
-             <li className='m-2 cursor-pointer'>My List</li>
-          <li className='m-2 cursor-pointer'>Browse by Language</li> */}
 
         </ul>
       </div>
@@ -44,10 +40,11 @@ const NavBar = () => {
           <img src={profile_img} alt="" className='m-2 cursor-pointer' />
           <img src={caret_icon} alt="" className='m-1 cursor-pointer' />
 
-          <p className='cursor-pointer absolute top-16 right-0 bg-[#191919] w-max p-2 
-                        opacity-0 group-hover:opacity-100 transition-opacity duration-300'>
+          <button className='cursor-pointer absolute top-16 right-0 bg-[#191919] w-max p-2 
+                        opacity-0 group-hover:opacity-100 transition-opacity duration-300 underline '
+                        onClick={logOut}>
             Sign Out of NetStream
-          </p>
+          </button>
         </div>
       </div>
     </div>

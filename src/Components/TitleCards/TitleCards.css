@@ -1,0 +1,10 @@
+/* Hide scrollbar Chrome, Safari, Edge */
+.flex::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar Firefox */
+.flex {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}

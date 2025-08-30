@@ -12,8 +12,7 @@ const Player = () => {
     type: ""
   });
 
-  { //uuu
-    }
+
 
   useEffect(() => {
     const options = {

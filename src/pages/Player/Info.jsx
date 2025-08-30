@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom'; // ✅ Link import
-import bai from '../../pics/assets/back_arrow_icon.png'; // ✅ back icon import
+import { Link } from 'react-router-dom'; 
+import bai from '../../pics/assets/back_arrow_icon.png';
 
 const Info = () => {
   return (

@@ -54,8 +54,10 @@ const Home = () => {
       <TitleCards title="Top Rated" category="top_rated" />
       <TitleCards title="Upcoming" category="upcoming" />
       <TitleCards title="Popular" category="popular" />
-
-      <Footer />
+    <div className='md:ml-auto ml-20' >
+    <Footer />
+    </div>
+      
     </div>
   )
 }

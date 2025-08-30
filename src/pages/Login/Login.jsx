@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import './Login.css';
 import bg from '../../pics/assets/background_banner.jpg';
 import icon from '/ns.png';
 import { login, signUp } from '../../firebase';

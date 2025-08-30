@@ -12,7 +12,6 @@ export const movieData = [
     img: "https://i.ytimg.com/vi/VWqJifMMgZE/hq720.jpg"
   },
 
-  // 10 new additions with verified trailers:
   {
     name: "The Naked Gun",
     id: "uLguU7WLreA",
@@ -92,7 +91,6 @@ export const movieData = [
     img: "https://i.ytimg.com/vi/ZKWndx83RwQ/hq720.jpg"
   },
 
-  // Remaining original movies:
   {
     name: "A Minecraft Movie",
     id: "wJO_vIDZn-I",

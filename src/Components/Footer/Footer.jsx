@@ -3,7 +3,7 @@ import { FaWhatsapp, FaLinkedin, FaGithub } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <div className="flex flex-col items-center justify-center mt-10 px-4 sm:px-8 md:px-16">
+    <div className="flex flex-col items-center justify-center mt-10 px-4 sm:px-8 md:px-16  flex-1">
       <div className="flex justify-center items-center w-full bg-black border border-amber-400 rounded-2xl">
         <div className="text-center p-6 text-white w-full">
           <p className="text-red-500 text-sm sm:text-base md:text-lg">

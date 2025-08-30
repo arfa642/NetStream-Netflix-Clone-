@@ -77,9 +77,9 @@ const NavBar = ({ sc }) => {
       className={`NavBar px-4 py-4 z-20 fixed w-full 
       ${isScrolled ? "bg-[#141414] bg-opacity-50 backdrop-blur-md shadow-md" : "bg-transparent"}`}
     >
-      {/* Mobile View */}
+  
       <div className="flex flex-col md:hidden w-full">
-        {/* Line 1: Logo + Links */}
+   
         <div className="flex items-center justify-between w-full">
           <img src={icon} alt="NetStream logo" className="w-24 mr-3" />
           <ul className="flex text-white">
@@ -101,7 +101,7 @@ const NavBar = ({ sc }) => {
           </ul>
         </div>
 
-        {/* Line 2: Icons */}
+  
         <div className="flex items-center justify-end gap-4 mt-3">
           {showSearchBar && (
             <div className="max-w-[200px]">
@@ -119,7 +119,7 @@ const NavBar = ({ sc }) => {
         </div>
       </div>
 
-      {/* Desktop View */}
+     
       <div className="hidden md:flex justify-between items-center w-full">
         <div className="flex items-center">
           <img src={icon} alt="NetStream logo" className="w-28 mr-5" />

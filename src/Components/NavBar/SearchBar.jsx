@@ -47,7 +47,7 @@ const SearchBar = () => {
         </button>
       </form>
 
-      {/* Results dropdown */}
+     
       {results.length > 0 && (
         <div className="absolute top-12 left-0 bg-[#141414] border border-gray-700 w-80 max-h-72 overflow-y-auto rounded-md z-50">
           {results.map((item) => (

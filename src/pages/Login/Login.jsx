@@ -27,21 +27,24 @@ const Login = () => {
         backgroundImage: `linear-gradient(#0000007e, #0000007e), url(${bg})`
       }}
     >
-     
-      <div className="pl-15 pt-1">
-        <img src={icon} alt="logo" className="z-10 relative w-50" />
+      {/* Logo */}
+      <div className="px-6 py-3 md:px-12">
+        <img src={icon} alt="logo" className="w-32 md:w-48" />
       </div>
 
-      
-      <div className="flex items-center justify-center">
-        <div className="flex flex-col w-auto h-auto p-10" style={{ backgroundColor: "rgba(0,0,0,0.8)" }}>
-          <h1 className="text-3xl ml-3 mt-8 mb-6">{sign}</h1>
+      {/* Center Form */}
+      <div className="flex flex-1 items-center justify-center px-4">
+        <div
+          className="flex flex-col w-full max-w-sm md:max-w-md p-8 sm:p-10 rounded-md"
+          style={{ backgroundColor: "rgba(0,0,0,0.8)" }}
+        >
+          <h1 className="text-2xl sm:text-3xl mb-6">{sign}</h1>
 
           {sign === "Sign Up" ? (
             <div>
               <form className="flex flex-col" onSubmit={user_auth}>
                 <input
-                  className="p-3 bg-[#393738] m-3 rounded-sm w-80"
+                  className="p-3 bg-[#393738] mb-3 rounded-sm w-full"
                   type="text"
                   placeholder="Your Name"
                   value={name}
@@ -49,7 +52,7 @@ const Login = () => {
                   required
                 />
                 <input
-                  className="p-3 bg-[#393738] m-3 rounded-sm w-80"
+                  className="p-3 bg-[#393738] mb-3 rounded-sm w-full"
                   type="email"
                   placeholder="Email"
                   value={email}
@@ -57,40 +60,45 @@ const Login = () => {
                   required
                 />
                 <input
-                  className="p-3 bg-[#393738] m-3 rounded-sm w-80"
+                  className="p-3 bg-[#393738] mb-3 rounded-sm w-full"
                   type="password"
                   placeholder="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                 />
-              
-                 <button type="submit" className="p-3 bg-red-600 m-3 rounded-sm w-80 hover:bg-red-900">
+
+                <button
+                  type="submit"
+                  className="p-3 bg-red-600 rounded-sm w-full hover:bg-red-900"
+                >
                   {sign}
                 </button>
-               
 
-                <div className="flex justify-between m-3 mt-1 rounded-sm w-80">
-                  <span>
+                <div className="flex justify-between items-center mt-3 text-sm text-[#9e9e9e]">
+                  <label className="flex items-center gap-1">
                     <input type="checkbox" />
-                    <span className="text-[#9e9e9e]"> Remember me</span>
-                  </span>
-                  <span className="text-[#9e9e9e]">Need Help?</span>
+                    Remember me
+                  </label>
+                  <span>Need Help?</span>
                 </div>
               </form>
-              <div className="ml-3 mt-10">
-                <button onClick={() => setSign("Sign In")} className="text-[#676767]">
+
+              <div className="mt-6 text-sm">
+                <button
+                  onClick={() => setSign("Sign In")}
+                  className="text-[#676767]"
+                >
                   Already have account?{" "}
                   <span className="text-white font-bold">Sign in now</span>
                 </button>
               </div>
             </div>
           ) : (
-      
             <div>
               <form className="flex flex-col" onSubmit={user_auth}>
                 <input
-                  className="p-3 bg-[#393738] m-3 rounded-sm w-80"
+                  className="p-3 bg-[#393738] mb-3 rounded-sm w-full"
                   type="email"
                   placeholder="Email"
                   value={email}
@@ -98,30 +106,35 @@ const Login = () => {
                   required
                 />
                 <input
-                  className="p-3 bg-[#393738] m-3 rounded-sm w-80"
+                  className="p-3 bg-[#393738] mb-3 rounded-sm w-full"
                   type="password"
                   placeholder="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                 />
-              
-                <button type="submit" className="p-3 bg-red-600 m-3 rounded-sm w-80 hover:bg-red-900">
+
+                <button
+                  type="submit"
+                  className="p-3 bg-red-600 rounded-sm w-full hover:bg-red-900"
+                >
                   {sign}
                 </button>
-                
-                
 
-                <div className="flex justify-between m-3 mt-1 rounded-sm w-80">
-                  <span>
+                <div className="flex justify-between items-center mt-3 text-sm text-[#9e9e9e]">
+                  <label className="flex items-center gap-1">
                     <input type="checkbox" />
-                    <span className="text-[#9e9e9e]"> Remember me</span>
-                  </span>
-                  <span className="text-[#9e9e9e]">Need Help?</span>
+                    Remember me
+                  </label>
+                  <span>Need Help?</span>
                 </div>
               </form>
-              <div className="ml-3 mt-10">
-                <button onClick={() => setSign("Sign Up")} className="text-[#676767]">
+
+              <div className="mt-6 text-sm">
+                <button
+                  onClick={() => setSign("Sign Up")}
+                  className="text-[#676767]"
+                >
                   New to NetStream?{" "}
                   <span className="text-white font-bold">Sign Up now</span>
                 </button>

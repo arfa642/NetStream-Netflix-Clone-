@@ -4,45 +4,51 @@ import { Link, useParams } from 'react-router-dom'
 import { data } from '../Tv/TvData' 
 
 const TvPlayer = () => {
-  const { id } = useParams();
-
-  
-  const video = data.find(item => item.id === id);
+  const { id } = useParams()
+  const video = data.find(item => item.id === id)
 
   if (!video) {
     return (
       <div className="text-white p-10">
         <p>Video not found.</p>
-        <Link to="/Tv" className="text-blue-400 underline">Back to Tv Shows</Link>
+        <Link to="/Tv" className="text-blue-400 underline">
+          Back to Tv Shows
+        </Link>
       </div>
-    );
+    )
   }
 
   return (
-    <div>
-      <div className='Player flex'>
-        <Link to={'/Tv'}>
-          <img 
-            src={bai} 
+    <div className="flex flex-col items-center w-full px-4 sm:px-8">
+
+      <div className="flex items-center w-full max-w-5xl my-4">
+        <Link to="/Tv">
+          <img
+            src={bai}
             alt="back"
-            className='block w-15 h-15 mr-2 cursor-pointer' 
+            className="w-8 h-8 sm:w-10 sm:h-10 mr-3 cursor-pointer"
           />
         </Link>
-       
+        <h2 className="text-white text-lg sm:text-xl font-semibold">
+          {video.name}
+        </h2>
+      </div>
+
+      <div className="w-full max-w-5xl flex justify-center">
         <iframe
-          className='block h-150'
+          className="w-full aspect-video rounded-lg"
           src={`https://www.youtube.com/embed/${video.id}`}
-          height='90%' 
-          width='90%' 
-          frameBorder='0' 
+          frameBorder="0"
           title={video.name}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
         ></iframe>
       </div>
 
-      <div className='flex ml-17 justify-between w-287 text-white'>
-        <p className="text-lg">Published at: {video.published_at?.slice(0, 10)}</p>
 
+      <div className="w-full max-w-5xl mt-4 flex justify-between text-white text-sm sm:text-base">
+        <p>Published at: {video.published_at?.slice(0, 10)}</p>
+        <p>Type: {video.type || 'Trailer'}</p>
       </div>
     </div>
   )

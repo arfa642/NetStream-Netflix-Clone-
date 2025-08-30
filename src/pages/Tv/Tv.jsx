@@ -1,39 +1,38 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { data } from './TvData'
+import React from 'react';
+import { data } from './TvData';
 import { Link } from 'react-router-dom';
 import NavBar from '../../Components/NavBar/NavBar';
 
 const Tv = () => {
-
   return (
-    <div className='relative'>
-      <NavBar sc={0}/>
-      <div className="titlecards ml-12 absolute top-15 ">
-        <h2 className="text-3xl mt-7 mb-3 font-bold ">Tv Shows</h2>
+    <div className="relative min-h-screen bg-black">
+      <NavBar sc={0} />
+      <div className="titlecards px-4 sm:px-8 md:px-12 lg:px-16 pt-20">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6">
+          Tv Shows
+        </h2>
 
-
-        <div
-          className="grid grid-cols-3 gap-4  "
-
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {data.map((card, index) => (
-            <Link to={`/Tvplayer/${card.id}`} key={index} className='1fr m-7' >
+            <Link
+              to={`/Tvplayer/${card.id}`}
+              key={index}
+              className="transition transform hover:scale-105"
+            >
               <img
                 src={card.img}
                 alt={card.name}
-                className=" rounded-md cursor-pointer"
+                className="rounded-xl cursor-pointer w-full h-60 object-cover"
               />
-              <p className="text-white text-2xl mt-2  ">{card.name}</p>
+              <p className="text-white text-lg sm:text-xl mt-3 font-medium">
+                {card.name}
+              </p>
             </Link>
-
-
           ))}
         </div>
       </div>
     </div>
-
   );
 };
 
 export default Tv;
-

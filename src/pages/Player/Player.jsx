@@ -12,8 +12,6 @@ const Player = () => {
     type: ""
   });
 
-
-
   useEffect(() => {
     const options = {
       method: 'GET',
@@ -38,23 +36,40 @@ const Player = () => {
   }, [id]);
 
   return (
-    <div>
-      <div className='Player flex'>
-        <Link to={'/'} >
-           <img src={bai} alt="back"
-          className='block w-15 h-15 mr-2' />
+    <div className="flex flex-col items-center w-full px-4 sm:px-8">
+   
+      <div className="flex items-center w-full max-w-5xl my-4">
+        <Link to={'/'}>
+          <img 
+            src={bai} 
+            alt="back"
+            className="w-8 h-8 sm:w-10 sm:h-10 cursor-pointer mr-3"
+          />
         </Link>
-       
-        <iframe className='block h-150'
-          src={`https://www.youtube.com/embed/${apiData.key}`}
-          height='90%' width='90%' frameBorder='0' title='trailer'
-          allowFullScreen>
-        </iframe>
+        <h2 className="text-white text-lg sm:text-xl font-semibold">
+          {apiData.name || "Trailer"}
+        </h2>
       </div>
-      <div className='flex ml-17 justify-between w-287'>
-        <p>Published at: {apiData.published_at?.slice(0, 10)}</p>
-       
-        <p>Type: {apiData.type}</p>
+
+  
+      <div className="w-full max-w-5xl flex justify-center">
+        {apiData.key ? (
+          <iframe
+            className="w-full aspect-video rounded-lg"
+            src={`https://www.youtube.com/embed/${apiData.key}`}
+            frameBorder="0"
+            title="trailer"
+            allowFullScreen
+          ></iframe>
+        ) : (
+          <p className="text-white text-center">Loading trailer...</p>
+        )}
+      </div>
+
+   
+      <div className="w-full max-w-5xl mt-4 flex flex-col sm:flex-row justify-between text-sm sm:text-base text-white">
+        <p>Published at: {apiData.published_at?.slice(0, 10) || "N/A"}</p>
+        <p>Type: {apiData.type || "N/A"}</p>
       </div>
     </div>
   )

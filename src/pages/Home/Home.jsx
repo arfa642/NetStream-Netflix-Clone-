@@ -12,7 +12,7 @@ import Footer from '../../Components/Footer/Footer'
 const Home = () => {
   return (
     <div>
-      <div className='home relative md:h-[650px] h-[450px] ' >
+      <div className='home relative md:h-[650px] h-[450px] w-124 md:w-full ' >
         <NavBar />
         <div>
           <img

@@ -43,12 +43,12 @@ const TitleCards = ({ title, category }) => {
   }, []);
 
   return (
-    <div className="titlecards ml-12">
+    <div className="titlecards md:ml-12 ml-3">
       <h2 className="text-xl mt-7 mb-3 font-bold">{title}</h2>
 
 
       <div
-        className="flex flex-row gap-4 overflow-x-auto scrollbar-hide"
+        className="flex flex-row md:gap-4 overflow-x-auto scrollbar-hide w-122 md:w-299"
         ref={list}
       >
         {APIData.map((card, index) => (
@@ -56,9 +56,9 @@ const TitleCards = ({ title, category }) => {
             <img
               src={`https://image.tmdb.org/t/p/w500//`+ card.backdrop_path}
               alt={card.name}
-              className="w-60 h-auto rounded-md cursor-pointer"
+              className="md:w-60 w-40 h-auto rounded-md cursor-pointer md:m-auto mr-2"
             />
-             <p className="text-white mt-2 w-55 ">{card.original_title}</p> 
+             <p className="text-white mt-2 md:w-55 w-38 ">{card.original_title}</p> 
 
           </Link>
         ))}

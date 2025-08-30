@@ -34,7 +34,7 @@ function App() {
 
   if (loading) return <div>Loading...</div>; 
   return (
-    <div>
+    <div className='' >
       <ToastContainer theme='dark'/>
       <Routes>
         <Route path='/' element={<Home />} />
